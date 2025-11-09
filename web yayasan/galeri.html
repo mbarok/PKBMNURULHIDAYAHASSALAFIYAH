@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galeri Sekolah - PKBM Nurul Hidayah Assalafiyah</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === Gaya Awal Tetap === */
+    body.galeri {
+      background-color: #f9fff9;
+      font-family: Arial, sans-serif;
+    }
+
+    .hero-galeri {
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                  url('sekolah.jpg') center/cover no-repeat;
+      color: white;
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .hero-galeri h2 { font-size: 2.5em; margin-bottom: 10px; }
+    .hero-galeri p { font-size: 1.1em; }
+
+    /* === Galeri Sekolah === */
+    .galeri-section {
+      padding: 50px 30px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .galeri-section h2 {
+      color: #2e7d32;
+      margin-bottom: 30px;
+    }
+
+    .galeri-grid {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      height: 300px;
+      overflow: hidden;
+    }
+
+    .galeri-item {
+      position: absolute;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+
+    .galeri-item.active {
+      opacity: 1;
+    }
+
+    .galeri-item img {
+      width: 100%;
+      max-width: 800px;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    }
+
+    /* Tombol Navigasi Galeri */
+    .galeri-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(46,125,50,0.8);
+      color: white;
+      border: none;
+      font-size: 26px;
+      border-radius: 50%;
+      width: 45px;
+      height: 45px;
+      cursor: pointer;
+      z-index: 5;
+      transition: 0.3s;
+    }
+
+    .galeri-btn:hover {
+      background-color: #1b5e20;
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .galeri-btn.left { left: 15px; }
+    .galeri-btn.right { right: 15px; }
+
+    /* === Daftar Siswa === */
+    .siswa-section {
+      background: #e8f5e9;
+      padding: 50px 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .siswa-section h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #2e7d32;
+    }
+
+    .siswa-container {
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .siswa-grid {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding: 10px 50px;
+      scrollbar-width: none;
+    }
+    .siswa-grid::-webkit-scrollbar { display: none; }
+
+    .siswa-card {
+      flex: 0 0 auto;
+      width: 180px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 15px;
+      transition: transform 0.3s;
+    }
+
+    .siswa-card:hover { transform: scale(1.05); }
+
+    .siswa-card img {
+      width: 100%;
+      height: 180px;
+      border-radius: 8px;
+      object-fit: cover;
+      margin-bottom: 10px;
+    }
+
+    .siswa-card h4 { color: #2e7d32; margin-bottom: 5px; font-size: 1em; }
+    .siswa-card p { font-size: 0.9em; color: #555; margin: 0; }
+
+    .scroll-btn {
+      position: absolute;
+      top: 55%;
+      transform: translateY(-50%);
+      background-color: #2e7d32;
+      color: white;
+      border: none;
+      font-size: 28px;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      z-index: 10;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+
+    .scroll-btn:hover {
+      background-color: #1b5e20;
+      transform: scale(1.1);
+    }
+
+    .scroll-left { left: 10px; }
+    .scroll-right { right: 10px; }
+
+    /* === Video Profil Sekolah === */
+    .profil-sekolah-section {
+      background-color: #ffffff;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .profil-sekolah-section h2 {
+      color: #2e7d32;
+      font-size: 2em;
+      margin-bottom: 20px;
+    }
+
+    .video-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0 auto;
+      max-width: 900px;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    video {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 15px;
+    }
+
+    .video-controls {
+      margin-top: 15px;
+    }
+
+    .video-controls button {
+      background-color: #2e7d32;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .video-controls button:hover {
+      background-color: #1b5e20;
+    }
+
+    /* Footer */
+    footer {
+      background: #2e7d32;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+
+<body class="galeri">
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <img src="logo.jpg.png" alt="Logo Sekolah">
+      <h1>PKBM Nurul Hidayah Assalafiyah</h1>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="tentang.html">Tentang</a></li>
+        <li><a href="program.html">Program</a></li>
+        <li><a href="galeri.html" class="active">Galeri</a></li>
+        <li><a href="kontak.html">Kontak</a></li>
+      </ul>
+    </nav>
+
+    <div class="search-bar">
+      <input type="text" placeholder="Cari siswa atau foto...">
+      <button>Cari</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero-galeri">
+    <div class="hero-content">
+      <h2>Galeri dan Daftar Siswa</h2>
+      <p>Berbagai kegiatan dan profil siswa PKBM Nurul Hidayah Assalafiyah.</p>
+    </div>
+  </section>
+
+  <!-- Galeri Foto -->
+  <section class="galeri-section">
+    <h2>Galeri Sekolah</h2>
+    <button class="galeri-btn left" id="prevSlide">&#10094;</button>
+    <button class="galeri-btn right" id="nextSlide">&#10095;</button>
+    <div class="galeri-grid">
+      <div class="galeri-item active"><img src="WEVB.jpg" alt="Kegiatan 1"></div>
+      <div class="galeri-item"><img src="upacara2.jpg" alt="Kegiatan 2"></div>
+      <div class="galeri-item"><img src="kegiatan.jpg.jpg" alt="Kegiatan 3"></div>
+      <div class="galeri-item"><img src="mos.jpg.jpg" alt="Kegiatan 4"></div>
+    </div>
+  </section>
+
+  <!-- Daftar siswa -->
+  <section class="siswa-section">
+    <h2>Daftar Prestasi</h2>
+    <button class="scroll-btn scroll-left">&#10094;</button>
+    <button class="scroll-btn scroll-right">&#10095;</button>
+    <div class="siswa-container">
+      <div class="siswa-grid" id="siswaGrid">
+        <div class="siswa-card"><img src="husna.jpg" alt="Siswa 1"><h4>Husna Azkia</h4><p>Kelas: 8</p></div>
+        <div class="siswa-card"><img src="ilma.jpg" alt="Siswa 2"><h4>Ilma Salsabla</h4><p>Kelas: 7</p></div>
+        <div class="siswa-card"><img src="febi.jpg" alt="Siswa 3"><h4>Febi Sintia</h4><p>Kelas: 7</p></div>
+        <div class="siswa-card"><img src="alena.jpg" alt="Siswa 4"><h4>Alena Sapitri Nurramdhani</h4><p>Kelas: 7</p></div>
+        <div class="siswa-card"><img src="salsa.jpg" alt="Siswa 5"><h4>Salsa Bila</h4><p>Kelas: 7</p></div>
+        <div class="siswa-card"><img src="tiara 1.jpg" alt="Siswa 6"><h4>Tiara Nurul Zakiah</h4><p>Kelas: X</p></div>
+        <div class="siswa-card"><img src="taufik.jpg" alt="Siswa 7"><h4>M Taufik Burhanudin</h4><p>Kelas: X</p></div>
+        <div class="siswa-card"><img src="andini.jpg" alt="Siswa 8"><h4>Andini Nurrohmah</h4><p>Kelas: X</p></div>
+        <div class="siswa-card"><img src="tiara 2.jpg" alt="Siswa 9"><h4>Tiara Nurul Zakiah</h4><p>Kelas: X</p></div>
+        <div class="siswa-card"><img src="Husna1.jpg" alt="Siswa 10"><h4>Husna Azkia</h4><p>Kelas: 7</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video Profil Sekolah -->
+  <section class="profil-sekolah-section">
+    <h2>Profil Sekolah (Video)</h2>
+    <div class="video-container">
+      <video id="videoProfil" controls autoplay muted playsinline>
+        <source src="sekolahPKBM.mp4" type="video/mp4">
+        Browser Anda tidak mendukung pemutaran video.
+      </video>
+    </div>
+    <div class="video-controls">
+      <button onclick="toggleSound('videoProfil')">🔊 Nyalakan / Matikan Suara</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 PKBM NURUL HIDAYAH ASSALAFIYAH. Semua Hak Dilindungi.</p>
+  </footer>
+
+  <script>
+    /* === Slideshow Galeri === */
+    const slides = document.querySelectorAll('.galeri-item');
+    const nextSlide = document.getElementById('nextSlide');
+    const prevSlide = document.getElementById('prevSlide');
+    let current = 0;
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.remove('active');
+        if (i === index) slide.classList.add('active');
+      });
+    }
+
+    function next() { current = (current + 1) % slides.length; showSlide(current); }
+    function prev() { current = (current - 1 + slides.length) % slides.length; showSlide(current); }
+
+    nextSlide.addEventListener('click', next);
+    prevSlide.addEventListener('click', prev);
+    setInterval(next, 3000);
+
+    /* === Scroll Daftar Siswa === */
+    const grid = document.getElementById('siswaGrid');
+    const btnLeft = document.querySelector('.scroll-left');
+    const btnRight = document.querySelector('.scroll-right');
+    btnLeft.addEventListener('click', () => grid.scrollBy({ left: -300, behavior: 'smooth' }));
+    btnRight.addEventListener('click', () => grid.scrollBy({ left: 300, behavior: 'smooth' }));
+
+    /* === Toggle Suara Video === */
+    function toggleSound(id) {
+      const video = document.getElementById(id);
+      video.muted = !video.muted;
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Materi Pembelajaran - Siswa</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{
+  font-family:"Poppins",sans-serif;
+  margin:0;
+  background: linear-gradient(135deg,#a8e063,#2e8b57);
+  color:#222;
+}
+header{
+  background:#2e8b57;
+  color:white;
+  padding:15px 25px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:fixed;
+  width:100%;
+  top:0;
+  z-index:10;
+}
+header button{
+  background:red;
+  color:white;
+  border:none;
+  padding:5px 10px;
+  border-radius:5px;
+  cursor:pointer;
+}
+.container{
+  max-width:900px;
+  margin:100px auto 40px;
+  background:white;
+  padding:25px;
+  border-radius:15px;
+}
+h2{color:#2e8b57;margin-top:0;}
+.materi-item{
+  border:1px solid #ddd;
+  border-radius:10px;
+  padding:12px;
+  margin-top:12px;
+  background:#f9f9f9;
+}
+.materi-item a{
+  color:#2e8b57;
+  text-decoration:none;
+  font-weight:600;
+}
+.materi-item a:hover{text-decoration:underline;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Materi Pembelajaran</h1>
+  <button onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+  <h2>Halo, <span id="namaSiswa"></span>! Berikut materi terbaru:</h2>
+  <div id="daftarMateri"></div>
+</div>
+
+<script>
+// ===== CEK LOGIN =====
+const role=localStorage.getItem("role");
+const nama=localStorage.getItem("nama");
+
+if(role!=="siswa"){alert("Akses ditolak! Halaman ini hanya untuk siswa.");window.location.href="login.html";}
+document.getElementById("namaSiswa").textContent=nama;
+
+// ===== TAMPILKAN MATERI =====
+const daftarMateri=JSON.parse(localStorage.getItem("materials")||"[]");
+const container=document.getElementById("daftarMateri");
+
+if(daftarMateri.length===0){
+  container.innerHTML="<p>Belum ada materi yang diunggah guru.</p>";
+}else{
+  daftarMateri.forEach((m,idx)=>{
+    const div=document.createElement("div");
+    div.className="materi-item";
+    div.innerHTML=`<strong>${idx+1}. ${m.title}</strong> <em>(${m.kelas})</em><br>
+                    <p>${m.desc||'-'}</p>
+                    <a href="${m.file}" download>📄 Unduh Materi</a>`;
+    container.appendChild(div);
+  });
+}
+
+// ===== LOGOUT =====
+function logout(){
+  localStorage.removeItem("role");
+  localStorage.removeItem("nama");
+  window.location.href="login.html";
+}
+</script>
+
+</body>
+</html>

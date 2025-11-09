@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Guru - PKBM Nurul Hidayah</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #2e8b57, #a3d9a5);
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .login-container {
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      padding: 2rem 2.5rem;
+      text-align: center;
+      width: 320px;
+      animation: fadeIn 0.8s ease;
+    }
+
+    .login-container h2 {
+      color: #2e8b57;
+      margin-bottom: 1rem;
+    }
+
+    .login-container input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+
+    .login-container button {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      background-color: #2e8b57;
+      color: #fff;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background 0.3s;
+    }
+
+    .login-container button:hover {
+      background-color: #256c45;
+    }
+
+    .login-container p {
+      color: red;
+      font-size: 14px;
+      margin-top: 8px;
+      min-height: 20px;
+    }
+
+    .toggle-link {
+      color: #2e8b57;
+      font-size: 14px;
+      margin-top: 10px;
+      cursor: pointer;
+      text-decoration: underline;
+      display: inline-block;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 13px;
+      color: #444;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FORM LOGIN -->
+  <div class="login-container" id="loginForm">
+    <h2>Login Guru</h2>
+    <input type="text" id="loginUsername" placeholder="Nama Pengguna">
+    <input type="password" id="loginPassword" placeholder="Kata Sandi">
+    <button onclick="loginGuru()">Masuk</button>
+    <p id="loginMsg"></p>
+    <span class="toggle-link" onclick="toggleForm('register')">Belum punya akun? Daftar di sini</span>
+    <div class="footer">© 2025 PKBM Nurul Hidayah</div>
+  </div>
+
+  <!-- FORM REGISTER -->
+  <div class="login-container" id="registerForm" style="display:none;">
+    <h2>Daftar Akun Guru</h2>
+    <input type="text" id="registerUsername" placeholder="Nama Pengguna Baru">
+    <input type="password" id="registerPassword" placeholder="Kata Sandi Baru">
+    <button onclick="registerGuru()">Daftar</button>
+    <p id="registerMsg"></p>
+    <span class="toggle-link" onclick="toggleForm('login')">Sudah punya akun? Masuk di sini</span>
+    <div class="footer">© 2025 PKBM Nurul Hidayah</div>
+  </div>
+
+  <script>
+    // Fungsi ganti tampilan login <-> daftar
+    function toggleForm(formType) {
+      if (formType === "register") {
+        document.getElementById("loginForm").style.display = "none";
+        document.getElementById("registerForm").style.display = "block";
+      } else {
+        document.getElementById("loginForm").style.display = "block";
+        document.getElementById("registerForm").style.display = "none";
+      }
+    }
+
+    // Ambil data guru dari localStorage (tetap tersimpan permanen)
+    function getGuruData() {
+      let data = localStorage.getItem("guruData");
+      if (!data) {
+        // jika belum ada, buat data default
+        const defaultData = {
+          guru1: "12345",
+          guru2: "12345",
+          guru3: "12345"
+        };
+        localStorage.setItem("guruData", JSON.stringify(defaultData));
+        return defaultData;
+      }
+      return JSON.parse(data);
+    }
+
+    // Fungsi login
+    function loginGuru() {
+      const username = document.getElementById("loginUsername").value.trim();
+      const password = document.getElementById("loginPassword").value.trim();
+      const msg = document.getElementById("loginMsg");
+
+      const storedGuruData = getGuruData();
+
+      if (storedGuruData[username] && storedGuruData[username] === password) {
+        localStorage.setItem("role", "guru");
+        localStorage.setItem("username", username);
+        msg.style.color = "green";
+        msg.textContent = "Login berhasil! Mengalihkan...";
+        setTimeout(() => window.location.href = "dashboard.html", 1000);
+      } else {
+        msg.style.color = "red";
+        msg.textContent = "Nama pengguna atau kata sandi salah!";
+      }
+    }
+
+    // Fungsi daftar akun baru
+    function registerGuru() {
+      const username = document.getElementById("registerUsername").value.trim();
+      const password = document.getElementById("registerPassword").value.trim();
+      const msg = document.getElementById("registerMsg");
+
+      if (!username || !password) {
+        msg.style.color = "red";
+        msg.textContent = "Nama pengguna dan kata sandi wajib diisi!";
+        return;
+      }
+
+      let storedGuruData = getGuruData();
+
+      if (storedGuruData[username]) {
+        msg.style.color = "red";
+        msg.textContent = "Nama pengguna sudah terdaftar!";
+        return;
+      }
+
+      // Simpan akun baru ke localStorage secara permanen
+      storedGuruData[username] = password;
+      localStorage.setItem("guruData", JSON.stringify(storedGuruData));
+
+      msg.style.color = "green";
+      msg.textContent = "Akun berhasil dibuat! Silakan login.";
+      setTimeout(() => toggleForm('login'), 1500);
+    }
+
+    // Jika sebelumnya sudah login, langsung ke dashboard
+    window.onload = function() {
+      if (localStorage.getItem("role") === "guru") {
+        window.location.href = "dashboard.html";
+      }
+    };
+  </script>
+
+</body>
+</html>

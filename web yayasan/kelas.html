@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kelas</title>
+<style>
+body {
+  background: #fff8b0;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+header {
+  background: #2e7d32;
+  color: white;
+  padding: 15px;
+  text-align: center;
+}
+.kelas-container {
+  max-width: 800px;
+  margin: 30px auto;
+  padding: 20px;
+}
+.kelas-container h2 {
+  color: #2e7d32;
+  text-align: center;
+}
+.materi-card {
+  background: white;
+  margin-bottom: 20px;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.materi-card h3 {
+  margin: 0 0 5px 0;
+  color: green;
+}
+.materi-card p {
+  margin: 5px 0;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Materi Kelas</h1>
+</header>
+
+<div class="kelas-container" id="kelasContainer">
+  <h2>Materi Kelas</h2>
+  <div id="materiList"></div>
+</div>
+
+<script>
+// Ambil parameter kelas dari URL, contoh: kelas.html?kelas=7
+const urlParams = new URLSearchParams(window.location.search);
+const kelas = urlParams.get('kelas') || '7'; // default kelas 7
+
+const materiListDiv = document.getElementById('materiList');
+
+// Ambil materi dari localStorage
+const materiList = JSON.parse(localStorage.getItem(`materi${kelas}`)) || [];
+
+if(materiList.length === 0){
+  materiListDiv.innerHTML = '<p>Tidak ada materi untuk kelas ini.</p>';
+} else {
+  materiList.forEach((materiObj, index) => {
+    const card = document.createElement('div');
+    card.classList.add('materi-card');
+    card.innerHTML = `
+      <h3>${materiObj.mapel}</h3>
+      <p><strong>Guru:</strong> ${materiObj.guru}</p>
+      <p><strong>Materi:</strong><br>${materiObj.materi}</p>
+      ${materiObj.latihan ? `<p><strong>Latihan/Tugas:</strong><br>${materiObj.latihan}</p>` : ''}
+    `;
+    materiListDiv.appendChild(card);
+  });
+}
+</script>
+
+</body>
+</html>

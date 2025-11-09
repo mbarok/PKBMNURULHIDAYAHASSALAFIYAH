@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Guru - LMS PKBM</title>
+<style>
+:root{--green:#2e8b57;--light:#f4f4f4;--white:#fff;--dark:#333;}
+body{font-family:"Poppins",sans-serif;margin:0;background:var(--light);}
+header{background:var(--green);color:var(--white);display:flex;justify-content:space-between;align-items:center;padding:15px 20px;}
+header h1{margin:0;font-size:22px;}
+.logout-btn{background:#fff;color:var(--green);border:none;padding:8px 16px;border-radius:6px;cursor:pointer;transition:0.3s;}
+.logout-btn:hover{background:#cce5cc;}
+nav{background:var(--white);display:flex;justify-content:space-around;padding:10px;box-shadow:0 2px 5px rgba(0,0,0,0.1);}
+nav a{text-decoration:none;color:var(--dark);font-weight:600;}
+nav a:hover{color:var(--green);}
+main{padding:20px;}
+.card{background:white;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.1);padding:20px;margin-bottom:15px;}
+.card h2{color:var(--green);margin-top:0;}
+input, textarea, select{width:100%;padding:8px;border:1px solid #ddd;border-radius:6px;font-family:inherit;margin-bottom:10px;}
+button{background:var(--green);color:white;border:none;padding:10px 16px;border-radius:6px;cursor:pointer;font-weight:600;}
+button:hover{background:#256b44;}
+ul{padding-left:20px;}
+li{margin-bottom:8px;}
+.file-link{color:var(--green);text-decoration:none;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Dashboard Guru</h1>
+  <button class="logout-btn" onclick="logout()">Logout</button>
+</header>
+
+<nav>
+  <a href="#" onclick="showSection('home')">🏠 Beranda</a>
+  <a href="#" onclick="showSection('upload')">📤 Upload Materi</a>
+  <a href="#" onclick="showSection('materi')">📚 Daftar Materi</a>
+  <a href="#" onclick="showSection('profil')">👤 Profil</a>
+</nav>
+
+<main>
+  <!-- Beranda -->
+  <div id="home" class="card">
+    <h2>Selamat Datang, <span id="guruNama"></span> 👋</h2>
+    <p>Gunakan dashboard ini untuk mengunggah dan mengelola materi pembelajaran.</p>
+  </div>
+
+  <!-- Upload Materi -->
+  <div id="upload" class="card" style="display:none;">
+    <h2>Upload Materi Pembelajaran</h2>
+    <form id="uploadForm">
+      <label>Kelas:</label>
+      <select id="kelas" required>
+        <option value="">Pilih Kelas</option>
+        <option value="kelas7">Kelas 7</option>
+        <option value="kelas8">Kelas 8</option>
+        <option value="kelas9">Kelas 9</option>
+      </select>
+
+      <label>Judul Materi:</label>
+      <input type="text" id="judul" required>
+
+      <label>Deskripsi:</label>
+      <textarea id="deskripsi" rows="3" required></textarea>
+
+      <label>File Materi:</label>
+      <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.png,.mp4,.txt" required>
+
+      <button type="submit">Upload</button>
+    </form>
+    <p id="status"></p>
+  </div>
+
+  <!-- Daftar Materi -->
+  <div id="materi" class="card" style="display:none;">
+    <h2>Materi yang Telah Diupload</h2>
+    <ul id="materiList"></ul>
+  </div>
+
+  <!-- Profil -->
+  <div id="profil" class="card" style="display:none;">
+    <h2>Profil Guru</h2>
+    <p><strong>Nama:</strong> <span id="profilNama"></span></p>
+    <p><strong>Peran:</strong> Guru</p>
+  </div>
+</main>
+
+<script>
+// Ambil data guru yang login
+const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+if(!currentUser || currentUser.role !== 'guru'){
+  alert('Akses ditolak! Hanya guru.');
+  window.location.href = 'login.html';
+}
+const username = currentUser.username;
+document.getElementById('guruNama').innerText = username;
+document.getElementById('profilNama').innerText = username;
+
+// Navigasi section
+function showSection(id){
+  document.querySelectorAll('main > div').forEach(div => div.style.display='none');
+  document.getElementById(id).style.display='block';
+  if(id==='materi') loadMateri();
+}
+
+// Upload materi per kelas
+const form = document.getElementById('uploadForm');
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  const kelas = document.getElementById('kelas').value;
+  const judul = document.getElementById('judul').value;
+  const deskripsi = document.getElementById('deskripsi').value;
+  const file = document.getElementById('fileInput').files[0];
+
+  if(!kelas || !file){
+    document.getElementById('status').innerText = "Harap pilih kelas dan file!";
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = function(event){
+    const materiKelas = JSON.parse(localStorage.getItem(kelas)) || [];
+    materiKelas.push({
+      judul,
+      deskripsi,
+      fileName:file.name,
+      fileData:event.target.result,
+      guru:username,
+      uploadedAt:new Date().toLocaleString()
+    });
+    localStorage.setItem(kelas, JSON.stringify(materiKelas));
+
+    document.getElementById('status').innerText = "✅ Materi berhasil diunggah ke " + kelas;
+    form.reset();
+  };
+  reader.readAsDataURL(file);
+});
+
+// Tampilkan daftar materi semua kelas
+function loadMateri(){
+  const list = document.getElementById('materiList');
+  list.innerHTML='';
+  const kelasList=['kelas7','kelas8','kelas9'];
+  let hasMateri = false;
+
+  kelasList.forEach(kelas=>{
+    const materi = JSON.parse(localStorage.getItem(kelas)) || [];
+    if(materi.length>0){
+      hasMateri=true;
+      list.innerHTML+=`<h3>${kelas.toUpperCase()}</h3>`;
+      materi.forEach((m,i)=>{
+        const li = document.createElement('li');
+        li.innerHTML = `<strong>${m.judul}</strong> (${m.guru})<br>
+          <em>${m.deskripsi}</em><br>
+          <a class="file-link" href="${m.fileData}" download="${m.fileName}">📥 Unduh ${m.fileName}</a><br>
+          <small>Diunggah: ${m.uploadedAt}</small><br>
+          <button onclick="hapusMateri('${kelas}',${i})">🗑️ Hapus</button><br><br>
+        `;
+        list.appendChild(li);
+      });
+    }
+  });
+
+  if(!hasMateri) list.innerHTML="<li>Belum ada materi yang diunggah.</li>";
+}
+
+// Hapus materi per kelas
+function hapusMateri(kelas,index){
+  let materi = JSON.parse(localStorage.getItem(kelas)) || [];
+  if(confirm("Yakin ingin menghapus materi ini?")){
+    materi.splice(index,1);
+    localStorage.setItem(kelas, JSON.stringify(materi));
+    loadMateri();
+  }
+}
+
+// Logout
+function logout(){
+  localStorage.removeItem('currentUser');
+  window.location.href='login.html';
+}
+
+// Tampilkan home saat pertama kali
+showSection('home');
+</script>
+
+</body>
+</html>

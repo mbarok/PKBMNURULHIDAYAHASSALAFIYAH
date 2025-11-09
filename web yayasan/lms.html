@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LMS - PKBM NURUL HIDAYAH ASSALAFIYAH</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body.lms {
+      background-color: #fff8b0;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background-color: #2e8b57;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 30px;
+      flex-wrap: wrap;
+    }
+
+    header .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    header .logo img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+    }
+
+    header .logo h1 {
+      font-size: 20px;
+      margin: 0;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 15px;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav ul li {
+      position: relative;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      color: #ffeb3b;
+    }
+
+    nav ul li ul {
+      display: none;
+      position: absolute;
+      background-color: #2e8b57;
+      border-radius: 5px;
+      padding: 10px 0;
+      top: 30px;
+      left: 0;
+      list-style: none;
+    }
+
+    nav ul li:hover ul {
+      display: block;
+    }
+
+    nav ul li ul li {
+      padding: 5px 15px;
+    }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .search-bar input {
+      padding: 6px 10px;
+      border-radius: 5px;
+      border: none;
+      outline: none;
+    }
+
+    .search-bar button {
+      background-color: #ffeb3b;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      color: #2e8b57;
+      font-weight: bold;
+    }
+
+    /* ===== KONTEN LMS ===== */
+    .lms-content {
+      text-align: center;
+      padding: 50px 20px;
+    }
+
+    .login-box {
+      background: white;
+      width: 320px;
+      margin: 40px auto;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .login-box h3 {
+      color: #2e8b57;
+      margin-bottom: 15px;
+    }
+
+    .login-box input {
+      width: 90%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .login-box button {
+      background: #2e8b57;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .login-box button:hover {
+      background: #0a5f0a;
+    }
+
+    /* ===== DASHBOARD KELAS ===== */
+    .kelas-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .kelas-card {
+      background: white;
+      width: 250px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .kelas-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .kelas-card h3 {
+      color: #2e8b57;
+      margin-bottom: 10px;
+    }
+
+    .kelas-card a {
+      display: inline-block;
+      background: #2e8b57;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 5px;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .kelas-card a:hover {
+      background: #0a5f0a;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      text-align: center;
+      background: #2e8b57;
+      color: white;
+      padding: 15px;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body class="lms">
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="logo">
+      <img src="logo.jpg.png" alt="Logo Sekolah">
+      <h1>PKBM NURUL HIDAYAH ASSALAFIYAH</h1>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="tentang.html" class="active">Tentang</a></li>
+        <li><a href="program.html">Program</a></li>
+        <li><a href="galeri.html">Galeri</a></li>
+        <li><a href="kontak.html">Kontak</a></li>
+      </ul>
+    </nav>
+
+    <div class="search-bar">
+      <input type="text" placeholder="Cari materi...">
+      <button>Cari</button>
+    </div>
+  </header>
+
+  <!-- ===== KONTEN LMS ===== -->
+  <main class="lms-content">
+    <h2>📚 Learning Management System (LMS)</h2>
+    <p>Silakan login untuk mengakses kelas dan materi pembelajaran.</p>
+
+    <!-- ===== LOGIN BOX ===== -->
+    <div class="login-box" id="loginBox">
+      <h3>Login Siswa</h3>
+      <input type="text" id="username" placeholder="Nama pengguna">
+      <input type="password" id="password" placeholder="Kata sandi">
+      <button onclick="loginUser()">Masuk</button>
+      <p id="errorMsg" style="color:red; display:none;">Nama pengguna atau kata sandi salah!</p>
+    </div>
+
+    <!-- ===== DASHBOARD (SEMBUNYI SAAT AWAL) ===== -->
+    <div id="dashboard" style="display:none;">
+      <h3>Selamat Datang di LMS PKBM Nurul Hidayah!</h3>
+      <p>Pilih kelas di bawah ini untuk mulai belajar:</p>
+
+      <div class="kelas-container">
+        <div class="kelas-card">
+          <h3>Kelas 7</h3>
+          <a href="kelas7.html">Masuk Kelas</a>
+        </div>
+
+        <div class="kelas-card">
+          <h3>Kelas 8</h3>
+          <a href="kelas8.html">Masuk Kelas</a>
+        </div>
+
+        <div class="kelas-card">
+          <h3>Kelas 9</h3>
+          <a href="kelas9.html">Masuk Kelas</a>
+        </div>
+        <div class="kelas-card">
+          <h3>kelas 10</h3>
+          <a href="kelas10.html">masuk kelas</a>
+      </div>
+      <div class="kelas-card">
+        <h3>kelas 11</h3>
+        <a href="kelas11.html">masuk kelas</a>
+      </div>
+      <div class="kelas-card">
+        <h3>kelas 11</h3>
+        <a href="kelas11.html">masuk kelas</a>
+      </div>
+      <div class="kelas-card">
+        <h3>kelas 12</h3>
+        <a href="kelas12.html">masuk kelas</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>&copy; 2025 PKBM NURUL HIDAYAH ASSALAFIYAH</p>
+  </footer>
+
+  <!-- ===== SCRIPT LOGIN ===== -->
+  <script>
+    function loginUser() {
+      const user = document.getElementById("username").value.trim();
+      const pass = document.getElementById("password").value.trim();
+      const errorMsg = document.getElementById("errorMsg");
+
+      // Login sederhana (akun default)
+      if ((user === "siswa" && pass === "12345") || (user === "guru" && pass === "admin")) {
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("dashboard").style.display = "block";
+        errorMsg.style.display = "none";
+      } else {
+        errorMsg.style.display = "block";
+      }
+    }
+  </script>
+
+</body>
+</html>

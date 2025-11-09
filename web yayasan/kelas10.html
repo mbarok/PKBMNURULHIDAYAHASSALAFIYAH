@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LMS PKBM Nurul Hidayah</title>
+<style>
+body{font-family:"Poppins",sans-serif;margin:0;background:#f4f4f4;}
+.container{max-width:400px;margin:50px auto;background:white;padding:20px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.2);}
+h2{text-align:center;color:#2e8b57;}
+input, select{width:100%;padding:10px;margin:10px 0;border-radius:6px;border:1px solid #ccc;}
+button{width:100%;padding:10px;background:#2e8b57;color:white;border:none;border-radius:6px;cursor:pointer;font-weight:600;}
+button:hover{background:#256b44;}
+.link{text-decoration:underline;color:blue;cursor:pointer;text-align:center;display:block;margin-top:10px;}
+.hidden{display:none;}
+</style>
+</head>
+<body>
+
+<div id="loginBox" class="container">
+  <h2>Login LMS</h2>
+  <input type="text" id="loginUsername" placeholder="Nama pengguna">
+  <input type="password" id="loginPassword" placeholder="Kata sandi">
+  <button onclick="login()">Masuk</button>
+  <span class="link" onclick="showRegister()">Daftar Akun Baru</span>
+</div>
+
+<div id="registerBox" class="container hidden">
+  <h2>Daftar Akun Baru</h2>
+  <select id="registerRole">
+    <option value="siswa">Siswa</option>
+    <option value="guru">Guru</option>
+  </select>
+  <input type="text" id="registerUsername" placeholder="Nama pengguna">
+  <input type="password" id="registerPassword" placeholder="Kata sandi">
+  <select id="registerKelas" class="hidden">
+    <option value="">Pilih Kelas</option>
+    <option value="kelas7">Kelas 7</option>
+    <option value="kelas8">Kelas 8</option>
+    <option value="kelas9">Kelas 9</option>
+  </select>
+  <button onclick="register()">Daftar</button>
+  <span class="link" onclick="showLogin()">Login</span>
+</div>
+
+<script>
+// Tampilkan form kelas hanya untuk siswa
+document.getElementById('registerRole').addEventListener('change',function(){
+  if(this.value==='siswa'){
+    document.getElementById('registerKelas').classList.remove('hidden');
+  } else {
+    document.getElementById('registerKelas').classList.add('hidden');
+  }
+});
+
+// ===== REGISTER =====
+function register(){
+  const username = document.getElementById('registerUsername').value.trim();
+  const password = document.getElementById('registerPassword').value.trim();
+  const role = document.getElementById('registerRole').value;
+  const kelas = role==='siswa'? document.getElementById('registerKelas').value : null;
+
+  if(!username || !password || (role==='siswa' && !kelas)) return alert("Lengkapi semua kolom!");
+
+  let users = JSON.parse(localStorage.getItem('users')) || [];
+  if(users.find(u=>u.username===username)) return alert("Username sudah digunakan!");
+
+  users.push({username,password,role,kelas});
+  localStorage.setItem('users',JSON.stringify(users));
+  alert("Akun berhasil dibuat!");
+  showLogin();
+}
+
+// ===== LOGIN =====
+function login(){
+  const username = document.getElementById('loginUsername').value.trim();
+  const password = document.getElementById('loginPassword').value.trim();
+
+  const users = JSON.parse(localStorage.getItem('users')) || [];
+  const user = users.find(u=>u.username===username && u.password===password);
+
+  if(!user) return alert("Username atau password salah!");
+
+  localStorage.setItem('currentUser',JSON.stringify(user));
+
+  // arahkan ke dashboard sesuai role
+  if(user.role==='guru') window.location.href='dashboard_guru.html';
+  else window.location.href='dashboard_siswa.html';
+}
+
+// ===== SWITCH FORM =====
+function showRegister(){ document.getElementById('loginBox').classList.add('hidden'); document.getElementById('registerBox').classList.remove('hidden'); }
+function showLogin(){ document.getElementById('registerBox').classList.add('hidden'); document.getElementById('loginBox').classList.remove('hidden'); }
+
+// ===== AUTO LOGIN =====
+window.onload=function(){
+  const user = JSON.parse(localStorage.getItem('currentUser'));
+  if(user){
+    if(user.role==='guru') window.location.href='dashboard_guru.html';
+    else window.location.href='dashboard_siswa.html';
+  }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PKBM NURUL HIDAYAH ASSALAFIYAH</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+    }
+
+    /* === HEADER === */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 30px;
+      background-color: #2e7d32;
+      color: white;
+    }
+
+    header .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    header .logo img {
+      height: 60px;
+      margin-right: 15px;
+      border-radius: 50%;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .search-bar {
+      display: flex;
+      gap: 10px;
+    }
+
+    .search-bar input {
+      padding: 6px 10px;
+      border-radius: 5px;
+      border: none;
+    }
+
+    .search-bar button {
+      background-color: white;
+      color: #2e7d32;
+      border: none;
+      border-radius: 5px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    /* === HERO SLIDESHOW === */
+    .hero {
+      height: 90vh;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background-size: cover;
+      background-position: center;
+      transition: background-image 1s ease-in-out;
+      position: relative;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+    }
+
+    .hero h2 {
+      font-size: 2em;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 1.1em;
+      margin-bottom: 20px;
+    }
+
+    .btn-primary {
+      background-color: #fff;
+      color: #2e7d32;
+      padding: 10px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    /* === INFO SEKOLAH === */
+    .info-sekolah {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding: 50px 20px;
+      background: #f4f4f4;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      padding: 20px;
+      max-width: 300px;
+      text-align: center;
+    }
+
+    .card h3 {
+      color: #2e7d32;
+    }
+
+    /* === FOOTER === */
+    footer {
+      background: #2e7d32;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+
+    /* === HASIL PENCARIAN === */
+    #hasil-pencarian {
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <img src="logo.jpg.png" alt="Logo Sekolah">
+      <h1>PKBM Nurul Hidayah Assalafiyah</h1>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="tentang.html">Tentang</a></li>
+        <li><a href="program.html">Program</a></li>
+        <li><a href="galeri.html">Galeri</a></li>
+        <li><a href="kontak.html">Kontak</a></li>
+      </ul>
+    </nav>
+
+    <div class="search-bar">
+      <input type="text" placeholder="Cari informasi...">
+      <button>Cari</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <h2>Selamat Datang di PKBM NURUL HIDAYAH ASSALAFIYAH</h2>
+      <p>Menyediakan pendidikan berkualitas dan fasilitas modern untuk masa depan gemilang.</p>
+      <a href="#" class="btn-primary">Pelajari Lebih Lanjut</a>
+    </div>
+  </section>
+
+  <!-- Informasi Sekolah -->
+  <section class="info-sekolah">
+    <div class="card">
+      <h3>Program Akademik</h3>
+      <p>Berbagai program studi unggulan yang siap membekali siswa menghadapi dunia kerja.</p>
+    </div>
+    <div class="card">
+      <h3>Fasilitas</h3>
+      <p>Ruang kelas modern, laboratorium lengkap, dan fasilitas olahraga untuk mendukung belajar siswa.</p>
+    </div>
+    <div class="card">
+      <h3>Prestasi</h3>
+      <p>Siswa kami telah meraih berbagai penghargaan akademik dan non-akademik di tingkat nasional.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 PKBM NURUL HIDAYAH ASSALAFIYAH. Semua Hak Dilindungi.</p>
+  </footer>
+
+  <!-- Script Slideshow + Pencarian -->
+  <script>
+  // === SLIDESHOW HERO ===
+  const hero = document.getElementById('hero');
+  const gambar = [
+    'kegiatan.jpg.jpg',
+    'upacara2.jpg',
+    'WEVB.jpg'
+  ];
+  let index = 0;
+
+  function gantiBackground() {
+    hero.style.backgroundImage = `url(${gambar[index]})`;
+    index = (index + 1) % gambar.length;
+  }
+
+  gantiBackground();
+  setInterval(gantiBackground, 2000); // ganti tiap 2 detik
+
+  // === FITUR PENCARIAN ===
+  const inputCari = document.querySelector('.search-bar input');
+  const tombolCari = document.querySelector('.search-bar button');
+
+  const hasilContainer = document.createElement('div');
+  hasilContainer.id = 'hasil-pencarian';
+  hasilContainer.style.maxWidth = '800px';
+  hasilContainer.style.margin = '20px auto';
+  hasilContainer.style.padding = '15px';
+  hasilContainer.style.borderRadius = '10px';
+  hasilContainer.style.background = '#f4f4f4';
+  hasilContainer.style.display = 'none';
+  document.body.insertBefore(hasilContainer, document.querySelector('.hero'));
+
+  function hapusHighlight() {
+    document.querySelectorAll('.highlight-cari').forEach(el => {
+      el.outerHTML = el.innerText;
+    });
+  }
+
+  function cariDiHalaman(keyword) {
+    const semuaTeks = document.body.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,span,div,section,a');
+    let hasil = [];
+    semuaTeks.forEach(el => {
+      if (el.innerText.toLowerCase().includes(keyword) && el.id !== 'hasil-pencarian') {
+        hasil.push({
+          elemen: el,
+          teks: el.innerText.trim().slice(0, 200)
+        });
+      }
+    });
+    return hasil;
+  }
+
+  tombolCari.addEventListener('click', function() {
+    const keyword = inputCari.value.toLowerCase().trim();
+    hasilContainer.innerHTML = '';
+    hapusHighlight();
+    if (keyword === '') {
+      hasilContainer.style.display = 'none';
+      return;
+    }
+    const hasil = cariDiHalaman(keyword);
+    if (hasil.length === 0) {
+      hasilContainer.innerHTML = '<p>Tidak ada hasil ditemukan.</p>';
+    } else {
+      const judulHasil = document.createElement('h3');
+      judulHasil.textContent = `🔍 Hasil pencarian untuk: "${keyword}"`;
+      judulHasil.style.color = '#2e7d32';
+      hasilContainer.appendChild(judulHasil);
+
+      hasil.forEach((item, index) => {
+        const regex = new RegExp(`(${keyword})`, 'gi');
+        item.elemen.innerHTML = item.elemen.innerText.replace(regex, '<mark class="highlight-cari" style="background:yellow;">$1</mark>');
+        const ringkasan = document.createElement('div');
+        ringkasan.style.background = 'white';
+        ringkasan.style.padding = '10px 15px';
+        ringkasan.style.marginBottom = '10px';
+        ringkasan.style.borderRadius = '8px';
+        ringkasan.style.boxShadow = '0 2px 5px rgba(0,0,0,0.1)';
+        ringkasan.innerHTML = `<strong>Bagian ${index + 1}</strong><br>${item.teks.replace(regex, '<mark style="background:yellow;">$1</mark>')}...`;
+        hasilContainer.appendChild(ringkasan);
+      });
+    }
+    hasilContainer.style.display = 'block';
+  });
+  </script>
+  
+</body>
+</html>

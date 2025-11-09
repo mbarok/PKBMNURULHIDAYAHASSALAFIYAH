@@ -1,0 +1,54 @@
+[
+  {
+    "mapel": "Matematika",
+    "guru": "Fuad Munawar S,Pd M.Pd.",
+    "deskripsi": "Materi ini membahas operasi bilangan, pecahan, dan perbandingan."
+  },
+  {
+    "mapel": "Bahasa Indonesia",
+    "guru": "Parid",
+    "deskripsi": "Materi ini membahas teks deskripsi, eksposisi, dan puisi."
+  },
+  {
+    "mapel": "IPA",
+    "guru": "Eka Fitria",
+    "deskripsi": "Materi ini membahas makhluk hidup dan lingkungannya."
+  },
+  {
+    "mapel": "IPS",
+    "guru": "Samsul Arifin S.Pd",
+    "deskripsi": "Materi ini membahas manusia, tempat, dan ruang."
+  },
+  {
+    "mapel": "PAI",
+    "guru": "Yogi Rahman S.Pd",
+    "deskripsi": "Materi ini membahas akidah, ibadah, dan akhlak mulia."
+  }
+,
+  {
+  
+  "7": [
+    {
+      "mapel": "Matematika",
+      "guru": "Fuad Munawar S,Pd M.Pd.",
+      "link": "materi/matematika.html",
+      "icon": "icon-matematika.png"
+    },
+    {
+      "mapel": "Bahasa Indonesia",
+      "guru": "Parid",
+      "link": "materi/bindo.html",
+      "icon": "icon-bindo.png"
+    }
+  ],
+  "8": [
+    {
+      "mapel": "Matematika",
+      "guru": "Fuad Munawar S,Pd M.Pd.",
+      "link": "materi8/matematika.html",
+      "icon": "icon-matematika.png"
+    }
+  ]
+}
+
+]

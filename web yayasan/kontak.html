@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontak Sekolah</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="kontak">
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <img src="logo.jpg.png" alt="Logo Sekolah">
+      <h1>PKBM Nurul Hidayah Assalafiyah</h1>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="tentang.html">Tentang</a></li>
+        <li><a href="program.html">Program</a></li>
+        <li><a href="galeri.html">Galeri</a></li>
+        <li><a href="kontak.html">Kontak</a></li>
+      </ul>
+    </nav>
+
+    <div class="search-bar">
+      <input type="text" placeholder="Cari informasi...">
+      <button>Cari</button>
+    </div>
+  </header>
+
+  <!-- Hero Kontak -->
+  <section class="hero-kontak">
+    <div class="hero-content">
+      <h2>Kontak PKBM NURUL HIDAYAH ASSALAFIYAH</h2>
+      <p>Hubungi kami untuk informasi lebih lanjut atau pendaftaran.</p>
+    </div>
+  </section>
+
+  <!-- Form Kontak dan Informasi -->
+  <section class="kontak-section">
+    <div class="kontak-form">
+      <h3>Hubungi Kami</h3>
+      <form action="#" method="post">
+        <input type="text" name="nama" placeholder="Nama Lengkap" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <textarea name="pesan" rows="5" placeholder="Pesan Anda" required></textarea>
+        <button type="submit">Kirim Pesan</button>
+      </form>
+    </div>
+
+    <!-- Hero Galeri -->
+    <section class="hero-galeri">
+      <div class="hero-content">
+        <h2>WhatsApp Kami</h2>
+        <!-- Tombol WhatsApp -->
+        <a href="https://api.whatsapp.com/send?phone=6289671173974" target="_blank" class="btn-wa">
+          Hubungi WhatsApp
+        </a>
+      </div>
+    </section>
+
+    <div class="info-kontak">
+      <h3>Informasi Sekolah</h3>
+      <p><strong>Alamat:</strong> Jl. Pasirwangi Kp. Babakan Saluyu Rt/Rw 001/001</p>
+      <p><strong>Telepon:</strong> 0821-2959-5984</p>
+      <p><strong>Email:</strong> pkbmnurulhidayahsalafiyah@gmail.com</p>
+
+      <!-- Peta -->
+      <div class="map-container">
+        <iframe 
+          src="https://www.google.com/maps?q=-7.2140947,107.7915926&hl=id&z=17&output=embed"
+          width="100%" 
+          height="250" 
+          style="border:0;" 
+          allowfullscreen 
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+
+      <!-- Tautan langsung ke Google Maps -->
+      <p style="margin-top:10px; text-align:center;">
+        <a href="https://maps.app.goo.gl/g7SSZLk9nBsyMrh18" target="_blank" style="color:#2e7d32; text-decoration:none; font-weight:bold;">
+          📍 Buka di Google Maps
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 PKBM NURUL HIDAYAH ASSALAFIYAH. Semua Hak Dilindungi.</p>
+  </footer>
+
+<!-- Tombol WhatsApp & Instagram -->
+<div class="social-float">
+  <a href="https://api.whatsapp.com/send?phone=6289671173974." 
+     class="whatsapp" target="_blank" title="Hubungi via WhatsApp">
+    <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
+  </a>
+
+  <a href="https://www.instagram.com/pkbmnurulhidayahsalafiyah" 
+     class="instagram" target="_blank" title="Kunjungi Instagram">
+    <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram">
+  </a>
+</div>
+
+<!-- Style tombol media sosial -->
+<style>
+.social-float {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  display: flex;
+  flex-direction: row;
+  gap: 15px;
+  z-index: 100;
+}
+
+.social-float a {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+  transition: transform 0.3s;
+}
+
+.social-float a:hover {
+  transform: scale(1.1);
+}
+
+/* WhatsApp warna hijau */
+.social-float .whatsapp {
+  background-color: #25D366;
+}
+
+/* Instagram warna ungu-oranye */
+.social-float .instagram {
+  background: radial-gradient(circle at 30% 30%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+}
+
+.social-float img {
+  width: 35px;
+  height: 35px;
+}
+</style>
+
+  <!-- Tombol WhatsApp -->
+  <a href="https://api.whatsapp.com/send?phone=6289671173974." 
+     class="whatsapp-float" target="_blank" title="Hubungi via WhatsApp">
+    <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
+  </a>
+
+  <!-- Style tombol WhatsApp -->
+  <style>
+  .whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 25px;
+    right: 25px;
+    background-color: #25D366;
+    color: white;
+    border-radius: 50%;
+    text-align: center;
+    font-size: 30px;
+    z-index: 100;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+    transition: transform 0.3s;
+  }
+  .whatsapp-float img {
+    width: 40px;
+    margin-top: 10px;
+  }
+  .whatsapp-float:hover {
+    transform: scale(1.1);
+  }
+  </style>
+</body>
+</html>
